@@ -30,7 +30,7 @@ download() {
 
 if [[ ! -x $(command -v bat) ]]; then
     echo "Downloading bat..."
-    version=0.26.1
+    version=0.27.0
     name=bat-v$version-x86_64-unknown-linux-musl.tar.gz
     url=https://github.com/sharkdp/bat/releases/download/v$version/$name
     download "$url" "$DOWNLOAD_DIR/$name"
@@ -39,7 +39,7 @@ fi
 
 if [[ ! -x $(command -v btop) ]]; then
     echo "Downloading btop..."
-    version=1.4.7
+    version=1.4.8
     name=btop-x86_64-unknown-linux-musl.tar.gz
     url=https://github.com/aristocratos/btop/releases/download/v$version/$name
     download "$url" "$DOWNLOAD_DIR/$name"
@@ -59,7 +59,7 @@ fi
 
 if [[ ! -x $(command -v dust) ]]; then
     echo "Downloading dust..."
-    version=1.2.6
+    version=1.2.8
     name=dust-v$version-x86_64-unknown-linux-musl.tar.gz
     url=https://github.com/bootandy/dust/releases/download/v$version/$name
     download "$url" "$DOWNLOAD_DIR/$name"
@@ -77,7 +77,7 @@ fi
 
 if [[ ! -x $(command -v fd) ]]; then
     echo "Downloading fd..."
-    version=10.5.0
+    version=10.5.2
     name=fd-v$version-x86_64-unknown-linux-musl.tar.gz
     url=https://github.com/sharkdp/fd/releases/download/v$version/$name
     download "$url" "$DOWNLOAD_DIR/$name"
@@ -86,7 +86,7 @@ fi
 
 if [[ ! -x $(command -v fzf) ]]; then
     echo "Downloading fzf..."
-    version=0.74.5
+    version=0.75.0
     name=fzf-$version-linux_amd64.tar.gz
     url=https://github.com/junegunn/fzf/releases/download/v$version/$name
     download "$url" "$DOWNLOAD_DIR/$name"
@@ -103,7 +103,7 @@ fi
 
 if [[ ! -x $(command -v lazygit) ]]; then
     echo "Downloading lazygit..."
-    version=0.66.2
+    version=0.67.0
     name=lazygit_${version}_linux_x86_64.tar.gz
     url=https://github.com/jesseduffield/lazygit/releases/download/v$version/$name
     download "$url" "$DOWNLOAD_DIR/$name"
@@ -111,7 +111,7 @@ if [[ ! -x $(command -v lazygit) ]]; then
 fi
 
 if ! nvim --version >/dev/null 2>&1; then
-    version=0.12.6
+    version=0.12.7
     stem=nvim-linux-x86_64
     url=https://github.com/neovim/neovim/releases/download/v$version
     candidate=$(mktemp -d "$BIN_DIR/.nvim.XXXXXXXX")
@@ -136,7 +136,7 @@ fi
 
 if [[ ! -x $(command -v resvg) ]]; then
     echo "Downloading resvg..."
-    version=0.48.1
+    version=0.50.0
     name=resvg-linux-x86_64.tar.gz
     url=https://github.com/linebender/resvg/releases/download/v$version/$name
     download "$url" "$DOWNLOAD_DIR/$name"
@@ -145,7 +145,7 @@ fi
 
 if [[ ! -x $(command -v rg) ]]; then
     echo "Downloading rg..."
-    version=15.2.0
+    version=16.0.0
     name=ripgrep-$version-x86_64-unknown-linux-musl.tar.gz
     url=https://github.com/BurntSushi/ripgrep/releases/download/$version/$name
     download "$url" "$DOWNLOAD_DIR/$name"
@@ -187,7 +187,7 @@ fi
 
 if [[ ! -x $(command -v uv) || ! -x $(command -v uvx) ]]; then
     echo "Downloading uv..."
-    version=0.13.5
+    version=0.13.12
     stem=uv-x86_64-unknown-linux-musl
     name=$stem.tar.gz
     url=https://github.com/astral-sh/uv/releases/download/$version/$name
@@ -206,7 +206,7 @@ fi
 
 if [[ ! -x $(command -v yq) ]]; then
     echo "Downloading yq..."
-    version=4.54.1
+    version=4.54.3
     name=yq_linux_amd64.tar.gz
     url=https://github.com/mikefarah/yq/releases/download/v$version/$name
     download "$url" "$DOWNLOAD_DIR/$name"

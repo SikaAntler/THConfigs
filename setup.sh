@@ -111,6 +111,7 @@ if [[ ! -x $(command -v lazygit) ]]; then
 fi
 
 if ! nvim --version >/dev/null 2>&1; then
+    echo "Downloading nvim..."
     version=0.12.7
     stem=nvim-linux-x86_64
     url=https://github.com/neovim/neovim/releases/download/v$version
@@ -155,6 +156,7 @@ fi
 [[ -x $(command -v starship) ]] || curl -fsSL --retry 3 https://starship.rs/install.sh | sh -s -- -b "$BIN_DIR"
 
 if [[ ! -x $(command -v tmux) ]]; then
+    echo "Downloading tmux..."
     version=3.8
     name=tmux-$version.tar.gz
     if command -v apt-get >/dev/null; then

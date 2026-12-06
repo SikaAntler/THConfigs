@@ -110,29 +110,35 @@ if [[ ! -x $(command -v lazygit) ]]; then
     tar -xzf "$DOWNLOAD_DIR/$name" -C "$BIN_DIR" lazygit
 fi
 
-if ! nvim --version >/dev/null 2>&1; then
-    echo "Downloading nvim..."
+if [[ ! -x $(command -v nvim) ]]; then
     version=0.12.7
-    stem=nvim-linux-x86_64
-    url=https://github.com/neovim/neovim/releases/download/v$version
-    candidate=$(mktemp -d "$BIN_DIR/.nvim.XXXXXXXX")
-    trap 'rm -rf -- "$candidate"' EXIT
-    if download "$url/$stem.appimage" "$candidate/nvim" && chmod u+x "$candidate/nvim" && "$candidate/nvim" --version >/dev/null 2>&1; then
-        mv -Tf "$candidate/nvim" "$BIN_DIR/nvim"
-    else
-        echo "Could not run the Neovim AppImage. Installing the tar.gz distribution..."
-        download "$url/$stem.tar.gz" "$DOWNLOAD_DIR/$stem.tar.gz"
-        opt_dir=$HOME/.local/opt
+    name=nvim-linux-x86_64.tar.gz
+    archive="$DOWNLOAD_DIR/$name"
+    opt_dir=$HOME/.local/opt
+    install_dir="$opt_dir/nvim-$version"
+    if ! "$install_dir/bin/nvim" --version >/dev/null 2>&1; then
+        if [[ ! -f "$archive" ]]; then
+            echo "Downloading nvim..."
+            url=https://github.com/neovim/neovim/releases/download/v$version/$name
+            (
+                download_tmp=$(mktemp -d "$DOWNLOAD_DIR/.nvim.XXXXXXXX")
+                trap 'rm -rf -- "$download_tmp"' EXIT
+                download "$url" "$download_tmp/$name"
+                mv -Tf "$download_tmp/$name" "$archive"
+            )
+        fi
+
+        echo "Installing nvim from $archive..."
         mkdir -p "$opt_dir"
-        install_dir=$(mktemp -d "$opt_dir/nvim-$version.XXXXXXXX")
-        trap 'rm -rf -- "$candidate" "$install_dir"' EXIT
-        tar -xzf "$DOWNLOAD_DIR/$stem.tar.gz" --strip-components=1 -C "$install_dir"
-        "$install_dir/bin/nvim" --version >/dev/null
-        ln -s "$install_dir/bin/nvim" "$candidate/link"
-        mv -Tf "$candidate/link" "$BIN_DIR/nvim"
+        (
+            install_tmp=$(mktemp -d "$opt_dir/.nvim.XXXXXXXX")
+            trap 'rm -rf -- "$install_tmp"' EXIT
+            tar -xzf "$archive" --strip-components=1 -C "$install_tmp"
+            "$install_tmp/bin/nvim" --version >/dev/null
+            mv -T "$install_tmp" "$install_dir" || "$install_dir/bin/nvim" --version >/dev/null
+        )
     fi
-    trap - EXIT
-    rm -rf -- "$candidate"
+    ln -sfT "$install_dir/bin/nvim" "$BIN_DIR/nvim"
 fi
 
 if [[ ! -x $(command -v resvg) ]]; then

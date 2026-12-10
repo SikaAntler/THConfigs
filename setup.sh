@@ -111,7 +111,7 @@ if [[ ! -x $(command -v lazygit) ]]; then
 fi
 
 if [[ ! -x $(command -v nvim) ]]; then
-    version=0.12.7
+    version=0.13.0
     name=nvim-linux-x86_64.tar.gz
     archive="$DOWNLOAD_DIR/$name"
     opt_dir=$HOME/.local/opt
@@ -143,7 +143,7 @@ fi
 
 if [[ ! -x $(command -v resvg) ]]; then
     echo "Downloading resvg..."
-    version=0.50.0
+    version=0.51.0
     name=resvg-linux-x86_64.tar.gz
     url=https://github.com/linebender/resvg/releases/download/v$version/$name
     download "$url" "$DOWNLOAD_DIR/$name"
@@ -163,7 +163,7 @@ fi
 
 if [[ ! -x $(command -v tmux) ]]; then
     echo "Downloading tmux..."
-    version=3.8
+    version=3.8a
     name=tmux-$version.tar.gz
     if command -v apt-get >/dev/null; then
         missing=()
@@ -195,7 +195,7 @@ fi
 
 if [[ ! -x $(command -v uv) || ! -x $(command -v uvx) ]]; then
     echo "Downloading uv..."
-    version=0.13.12
+    version=0.13.13
     stem=uv-x86_64-unknown-linux-musl
     name=$stem.tar.gz
     url=https://github.com/astral-sh/uv/releases/download/$version/$name
@@ -224,7 +224,7 @@ fi
 
 if [[ ! -x $(command -v zoxide) ]]; then
     echo "Downloading zoxide..."
-    version=0.10.0
+    version=0.11.0
     name=zoxide-$version-x86_64-unknown-linux-musl.tar.gz
     url=https://github.com/ajeetdsouza/zoxide/releases/download/v$version/$name
     download "$url" "$DOWNLOAD_DIR/$name"

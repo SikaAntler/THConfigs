@@ -36,6 +36,7 @@ if (Test-ScoopPackageNotInstalled git)
 }
 
 $packages = @(
+    'main/clice'
     'main/cmake'
     'main/dust'
     'main/eza'

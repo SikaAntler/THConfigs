@@ -21,6 +21,32 @@ function cd3
     Set-Location ..\..\..\
 }
 
+function Enter-MSVCEnvironment
+{
+    $vswhere = Join-Path ${env:PROGRAMFILES(X86)} "Microsoft Visual Studio\Installer\vswhere.exe"
+    if (-not (Test-Path -LiteralPath $vswhere -PathType Leaf))
+    {
+        throw "未找到 vswhere.exe: $vswhere"
+    }
+    Write-Host $vswhere
+
+    $component = "Microsoft.VisualStudio.Component.VC.Tools.x86.x64"
+    $vsPath = & $vswhere -latest -products '*' -requires $component -property installationPath
+
+    if ($LASTEXITCODE -ne 0)
+    {
+        throw "vswhere.exe 查询失败，退出码为 $LASTEXITCODE。"
+    }
+
+    if (-not $vsPath)
+    {
+        throw "未找到包含 MSVC x64 工具链的 Visual Studio 或 Build Tools。"
+    }
+
+    $devShell = Join-Path $vsPath "Common7\Tools\Launch-VsDevShell.ps1"
+    & $devShell -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+}
+
 function ls
 {
     eza --icons

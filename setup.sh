@@ -86,7 +86,7 @@ fi
 
 if [[ ! -x $(command -v fzf) ]]; then
     echo "Downloading fzf..."
-    version=0.75.0
+    version=0.76.0
     name=fzf-$version-linux_amd64.tar.gz
     url=https://github.com/junegunn/fzf/releases/download/v$version/$name
     download "$url" "$DOWNLOAD_DIR/$name"
@@ -103,7 +103,7 @@ fi
 
 if [[ ! -x $(command -v lazygit) ]]; then
     echo "Downloading lazygit..."
-    version=0.67.0
+    version=0.68.0
     name=lazygit_${version}_linux_x86_64.tar.gz
     url=https://github.com/jesseduffield/lazygit/releases/download/v$version/$name
     download "$url" "$DOWNLOAD_DIR/$name"
@@ -195,7 +195,7 @@ fi
 
 if [[ ! -x $(command -v uv) || ! -x $(command -v uvx) ]]; then
     echo "Downloading uv..."
-    version=0.13.13
+    version=0.13.15
     stem=uv-x86_64-unknown-linux-musl
     name=$stem.tar.gz
     url=https://github.com/astral-sh/uv/releases/download/$version/$name
@@ -214,7 +214,7 @@ fi
 
 if [[ ! -x $(command -v yq) ]]; then
     echo "Downloading yq..."
-    version=4.54.3
+    version=4.55.1
     name=yq_linux_amd64.tar.gz
     url=https://github.com/mikefarah/yq/releases/download/v$version/$name
     download "$url" "$DOWNLOAD_DIR/$name"
